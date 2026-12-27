@@ -65,9 +65,12 @@ new upstream tags.
 
 Pull requests run the same patch-and-build checks without publishing releases.
 The current patches target **epoch-1.12.0** for both components, including
-Smithay's `InputTime` API. Older epochs may require patches from an earlier
-commit of this repository. The settings build requires a matching cosmic-comp
-epoch tag; CI fails explicitly if it is missing instead of using upstream master.
+Smithay's `InputTime` API. The cosmic-comp patch also moves the
+`libdisplay-info` crate to 0.4 so the binary links Arch's current
+`libdisplay-info.so.4`; upstream epoch-1.12.0 only accepts versions below 0.4.
+Older epochs may require patches from an earlier commit of this repository.
+The settings build requires a matching cosmic-comp epoch tag; CI fails
+explicitly if it is missing instead of using upstream master.
 
 To check patch application before building (from clean upstream checkouts):
 

@@ -1,3 +1,29 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 84d7a83a..32d50e6d 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -30,7 +30,7 @@ cosmic-settings-daemon-config = { git = "https://github.com/pop-os/cosmic-settin
+     "greeter",
+ ] }
+ cosmic-text = { version = "0.19", features = ["shape-run-cache"] }
+-libdisplay-info = "0.3.0"
++libdisplay-info = "0.4.0"
+ egui = { version = "0.31.1", optional = true }
+ egui_plot = { version = "0.31.0", optional = true }
+ i18n-embed = { version = "0.16", features = [
+diff --git a/cosmic-comp-config/Cargo.toml b/cosmic-comp-config/Cargo.toml
+index f01a4bb3..be4454dd 100644
+--- a/cosmic-comp-config/Cargo.toml
++++ b/cosmic-comp-config/Cargo.toml
+@@ -7,7 +7,7 @@ edition = "2024"
+ cosmic-config = { git = "https://github.com/pop-os/libcosmic/" }
+ cosmic-randr-shell = { git = "https://github.com/pop-os/cosmic-randr/", optional = true }
+ input = "0.10.0"
+-libdisplay-info = { version = "0.3.0", optional = true }
++libdisplay-info = { version = "0.4.0", optional = true }
+ serde = { version = "1", features = ["derive"] }
+ ron = { version = "0.12", optional = true }
+ tracing = { version = "0.1.44", features = [
 diff --git a/cosmic-comp-config/src/input.rs b/cosmic-comp-config/src/input.rs
 index df6f34c2..13eb111d 100644
 --- a/cosmic-comp-config/src/input.rs

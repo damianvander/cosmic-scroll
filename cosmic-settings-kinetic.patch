@@ -1,14 +1,14 @@
 diff --git a/Cargo.toml b/Cargo.toml
-index fd1c74b..21e4c85 100644
+index 4ea4828..214f7bb 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -73,6 +73,12 @@ debug = true
- cosmic-protocols = { git = "https://github.com/pop-os/cosmic-protocols//", rev = "c0cff4d" }
- cosmic-client-toolkit = { git = "https://github.com/pop-os/cosmic-protocols//", rev = "c0cff4d" }
+@@ -92,6 +92,12 @@ debug = true
+ # [patch.'https://github.com/pop-os/cosmic-text']
+ # cosmic-text = { git = "https://github.com/pop-os/cosmic-text//", rev = "b017d7c" }
  
 +# Build against the kinetic-patched cosmic-comp-config so the `kinetic` and
 +# `scroll_factor_per_app` fields on ScrollConfig are available to the UI.
-+# Points at the sibling working clone patched by kinetic-scrolling.patch.
++# Points at the sibling working clone patched by cosmic-comp-kinetic.patch.
 +[patch.'https://github.com/pop-os/cosmic-comp']
 +cosmic-comp-config = { path = "../cosmic-comp/cosmic-comp-config" }
 +
@@ -293,7 +293,7 @@ index 494e581..c4ba545 100644
                  x.scroll_config
                      .get_or_insert(ScrollConfig::default())
 diff --git a/cosmic-settings/src/pages/input/touchpad.rs b/cosmic-settings/src/pages/input/touchpad.rs
-index 511fcc3..229fdbe 100644
+index 18b2150..0d500f3 100644
 --- a/cosmic-settings/src/pages/input/touchpad.rs
 +++ b/cosmic-settings/src/pages/input/touchpad.rs
 @@ -43,6 +43,8 @@ impl page::Page<crate::pages::Message> for Page {
@@ -305,7 +305,7 @@ index 511fcc3..229fdbe 100644
              sections.insert(gestures()),
          ])
      }
-@@ -223,6 +225,8 @@ fn click_behavior() -> Section<crate::pages::Message> {
+@@ -221,6 +223,8 @@ fn click_behavior() -> Section<crate::pages::Message> {
  fn scrolling() -> Section<crate::pages::Message> {
      crate::slab!(descriptions {
          edge = fl!("scrolling", "edge");
@@ -314,7 +314,7 @@ index 511fcc3..229fdbe 100644
          natural = fl!("scrolling", "natural");
          natural_desc = fl!("scrolling", "natural-desc");
          scroll_speed = fl!("scrolling", "speed");
-@@ -304,11 +308,311 @@ fn scrolling() -> Section<crate::pages::Message> {
+@@ -302,11 +306,311 @@ fn scrolling() -> Section<crate::pages::Message> {
                              |enabled| Message::SetNaturalScroll(enabled, true),
                          ),
                  )
@@ -798,10 +798,10 @@ index 0000000..84f1915
 +
 +}
 diff --git a/i18n/en/cosmic_settings.ftl b/i18n/en/cosmic_settings.ftl
-index b27e2f7..6bede6f 100644
+index 59f94c5..c82b453 100644
 --- a/i18n/en/cosmic_settings.ftl
 +++ b/i18n/en/cosmic_settings.ftl
-@@ -720,6 +720,34 @@ scrolling = Scrolling
+@@ -744,6 +744,34 @@ scrolling = Scrolling
      .speed = Scrolling speed
      .natural = Natural scrolling
      .natural-desc = Scroll the content, instead of the view
